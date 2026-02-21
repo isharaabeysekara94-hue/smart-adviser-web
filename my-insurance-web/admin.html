@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SMART Adviser</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#ef4444',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Dexie.js -->
+    <script src="https://unpkg.com/dexie/dist/dexie.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-shield-heart text-sm"></i>
+                    </div>
+                    <span class="font-heading font-bold text-xl text-slate-900 tracking-tight">SMART Adviser
+                        Admin</span>
+                </div>
+                <div>
+                    <a href="index.html"
+                        class="text-sm font-medium text-slate-600 hover:text-primary transition-colors flex items-center px-4 py-2 rounded-lg hover:bg-slate-50">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Back to Site
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-10">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+                <h1 class="font-heading text-3xl font-bold text-slate-900">Customer Leads</h1>
+                <p class="text-slate-500 mt-1">Manage all insurance inquiries submitted from the website.</p>
+            </div>
+            <div
+                class="bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4 min-w-[200px]">
+                <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Total Leads</p>
+                    <p class="text-2xl font-bold text-slate-900 leading-none mt-1" id="total-leads">-</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50/80">
+                        <tr>
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Client Details</th>
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Contact</th>
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Age</th>
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Occupation</th>
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Interested Plan</th>
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Date Submitted</th>
+                            <th scope="col"
+                                class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-tbody" class="bg-white divide-y divide-slate-100">
+                        <!-- Content injected via JS -->
+                        <tr>
+                            <td colspan="7" class="px-6 py-12 text-center text-slate-400">
+                                <i class="fa-solid fa-circle-notch fa-spin text-2xl mb-3 text-slate-300"></i>
+                                <p>Loading leads...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500 gap-4">
+            <div>
+                <span class="font-heading font-semibold text-slate-700">SMART Adviser</span> &bull; Secure Admin Portal
+            </div>
+            <div class="flex items-center text-xs">
+                <i class="fa-solid fa-database text-slate-400 mr-2"></i> Client-side Storage via Dexie.js
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
